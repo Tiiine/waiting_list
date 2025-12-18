@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width">
+  <title>Waiting List</title>
+  <style>
+    body { font-family: Arial; text-align: center; padding: 40px; }
+    button { font-size: 24px; padding: 20px; }
+    #ticket { font-size: 48px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+<h1>🎟️ Ticket</h1>
+<button onclick="newTicket()">Nouveau ticket</button>
+<div id="ticket"></div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbzJaMPQTx19r-xslzg8RsPxnoa2vB43hapu2i_QbsAHjUhpj2gaq_WvzuHAkgKClLmu/exec";
+
+function newTicket() {
+  fetch(API_URL, { method: "POST" })
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("ticket").innerText = data.ticket;
+      window.print(); // impression automatique
+    });
+}
+</script>
+
+</body>
+</html>
